@@ -1,0 +1,15 @@
+#cloud-config
+package_update: true
+packages:
+  - python3
+
+write_files:
+  - path: /etc/openwebui.env
+    permissions: '0600'
+    owner: root:root
+    content: |
+      OWUI_ADMIN_EMAIL=${owui_email}
+      OWUI_ADMIN_PASS=${owui_pass}
+
+runcmd:
+  - [ bash, -lc, 'echo "cloud-init ready $(date -u +%F_%T)Z" | tee /var/log/cloud-init-ready' ]
